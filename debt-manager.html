@@ -27,6 +27,8 @@
   .form-group { margin-bottom:14px; }
   .form-group label { display:block; font-size:12px; color:var(--muted); margin-bottom:5px; }
   input[type=text],input[type=number],input[type=date],select { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:9px 12px; border-radius:7px; font-size:14px; font-family:inherit; transition:border-color .2s; }
+  input[type=date]::-webkit-calendar-picker-indicator { filter: invert(0.8); cursor:pointer; }
+  input[type=date] { color-scheme: dark; }
   input:focus,select:focus { outline:none; border-color:var(--accent); }
   input::placeholder { color:var(--muted); opacity:.5; }
   .btn { padding:10px 20px; border-radius:7px; border:none; cursor:pointer; font-size:14px; font-weight:600; transition:all .2s; display:inline-flex; align-items:center; gap:6px; text-decoration:none; white-space:nowrap; }
