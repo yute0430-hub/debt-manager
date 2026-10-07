@@ -254,7 +254,7 @@
         </div>
         <div id="redemption-blocks"></div>
       </div>
-      <div class="form-group"><label>メモ（任意）</label><input type="text" id="pay-note" placeholder="補足など" /></div>
+      <div class="form-group"><label>メモ（任意）</label><input type="text" id="pay-note" placeholder="補足など（例：今月返済なし・理由）" /></div>
       <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="savePayment()">この返済を保存</button>
         <span id="pay-preview" style="font-size:13px;color:var(--muted);"></span>
@@ -737,6 +737,7 @@ function renderTrustCards(){
         </div>
         <div class="fund-nav-actions">
           <button class="btn btn-primary btn-sm" id="fetch-btn-${f.id}" onclick="triggerNavFetch('${f.id}')">基準価額を取得</button>
+          <button class="btn btn-secondary btn-sm" onclick="openNavModal('${f.id}')" title="楽天証券を見て手動で入力します">手動入力</button>
           <div class="nav-fetch-status" id="fetch-status-${f.id}"></div>
         </div>
       </div>
@@ -1015,7 +1016,7 @@ function savePayment(){
   });
   const cashApplied=tr.filter(r=>r.appliedToCash).reduce((s,r)=>s+r.amount,0);
   const totalCash=cash+cashApplied;
-  if(totalCash===0&&tp.length===0&&tr.length===0){alert("返済額・投資信託充当・払い戻しのいずれかを入力してください");return;}
+  if(totalCash===0&&tp.length===0&&tr.length===0&&!note.trim()){alert("返済額を入力するか、メモに理由を記入してください（例：今月返済なし）");return;}
   db.payments.push({id:Date.now().toString(),date,cashAmount:totalCash,trustPurchases:tp,trustRedemptions:tr,note,createdAt:new Date().toISOString()});
   dbSave();
   document.getElementById("pay-cash").value="";document.getElementById("pay-note").value="";
